@@ -1,9 +1,10 @@
 {
-  "defaultProvider": "openrouter",
-  "defaultModel": "anthropic/claude-opus-5.5",
+  "defaultProvider": "fw-first",
+  "defaultModel": "glm-5.3",
   "defaultThinkingLevel": "minimal",
   "theme": "light",
   "packages": [
-    "npm:pi-exa"
+    "npm:pi-exa",
+    "npm:pi-effort"
   ]
 }
