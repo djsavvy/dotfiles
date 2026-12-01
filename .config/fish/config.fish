@@ -250,3 +250,6 @@ end
 
 # Added by LM Studio CLI (lms)
 set -gx PATH $PATH /Users/savvy/.cache/lm-studio/bin
+
+# kimi-code
+fish_add_path -g "/Users/savvy/.kimi-code/bin"
