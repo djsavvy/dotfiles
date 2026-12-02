@@ -51,5 +51,24 @@ F22::Send "{Media_Next}"
 +Enter::Send "\{Enter}"
 #HotIf
 
+; Win+Alt+Q toggles the Windows power mode: Best performance (wall charger)
+; <-> Best power efficiency (power bank). Fn+Q doesn't reach Windows on this
+; ThinkPad without Lenovo Vantage, and Windows can't tell a power bank from
+; a wall charger, so this is a manual switch.
+#!q:: {
+    static BestPerformance := "ded574b5-45a0-4f42-8737-46345c09c238"
+    static BestEfficiency := "961cc777-2547-4f9d-8174-7d86181b8a7a"
+    current := ""
+    try current := RegRead("HKLM\SYSTEM\CurrentControlSet\Control\Power\User\PowerSchemes", "ActiveOverlayAcPowerScheme")
+    if (current = BestPerformance) {
+        target := BestEfficiency, label := "Best power efficiency"
+    } else {
+        target := BestPerformance, label := "Best performance"
+    }
+    exitCode := RunWait("powercfg /overlaysetactive " target, , "Hide")
+    ToolTip(exitCode = 0 ? "Power mode: " label : "Failed to set power mode (" exitCode ")")
+    SetTimer(() => ToolTip(), -2000)
+}
+
 XButton1::Send "^#{Left}"    ; Back button = Previous desktop
 XButton2::Send "^#{Right}"   ; Forward button = Next desktop
